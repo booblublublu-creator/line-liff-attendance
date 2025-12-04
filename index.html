@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUFTQI 打卡 Debug</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    button { width: 100%; padding: 20px; margin: 10px 0; font-size: 22px; }
+    pre { background: #f4f4f4; padding: 10px; white-space: pre-wrap; }
+  </style>
+</head>
+
+<body>
+
+<script>
+  // ⭐⭐⭐ 關鍵：清除 GET Query，避免打到 n8n ⭐⭐⭐
+  if (location.search.includes("code=") || location.search.includes("liff")) {
+    history.replaceState({}, "", location.pathname);
+  }
+</script>
+
+<h1>LIFF Debug</h1>
+
+<button id="btn-in">IN</button>
+<button id="btn-out">OUT</button>
+
+<h2>狀態</h2>
+<pre id="log"></pre>
+
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script src="main.js"></script>
+
+</body>
+</html>
